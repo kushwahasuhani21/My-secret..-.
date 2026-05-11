@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Book 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:1s;
+background:#000;
+color:white;
+}
+
+.container{
+width:92%;
+max-width:850px;
+}
+
+.card{
+padding:35px;
+border-radius:35px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(255,255,255,0.25);
+text-align:center;
+animation:fade 1s ease;
+height:88vh;
+overflow-y:auto;
+border:2px solid rgba(255,255,255,0.15);
+}
+
+.card::-webkit-scrollbar{
+width:8px;
+}
+
+.card::-webkit-scrollbar-thumb{
+background:Black;
+border-radius:20px;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:42px;
+margin-bottom:20px;
+color:#caf0f8;
+text-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+
+h2{
+font-family:'Dancing Script',cursive;
+font-size:36px;
+margin-bottom:18px;
+}
+
+p{
+white-space:pre-line;
+font-size:18px;
+line-height:2;
+colors: 3a0ca3,9d4edd, #b7e4c7, #2d6a4f
+}
+
+input{
+width:280px;
+padding:14px;
+border:none;
+border-radius:15px;
+font-size:16px;
+text-align:center;
+outline:none;
+margin-top:20px;
+}
+
+button{
+padding:12px 24px;
+margin:12px;
+border:none;
+border-radius:15px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.06);
+}
+
+.nextBtn{
+background:#ffffff;
+color:black;
+}
+
+.prevBtn{
+background:#111;
+color:white;
+border:1px solid white;
+}
+
+.floating{
+position:absolute;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="floating" style="left:10%;">🍃</div>
+<div class="floating" style="left:20%;animation-duration:12s;">💌</div>
+<div class="floating" style="left:35%;animation-duration:9s;">👀</div>
+<div class="floating" style="left:50%;animation-duration:11s;">🫶</div>
+<div class="floating" style="left:70%;animation-duration:7s;">💙</div>
+<div class="floating" style="left:85%;animation-duration:10s;">🫀</div>
+
+<div class="container">
+
+<div class="card" id="loginPage">
+
+<h1>💌 This is my Last Message / Decision... 🙃</h1>
+
+<p>
+Name a person who understands you well 💙🫀  
+and knows the most about you 👀  
+(in 2 words)
+</p>
+
+<input type="password" id="password" placeholder="Enter Password 🔐">
+
+<br>
+
+<button class="nextBtn" onclick="checkPassword()">Open Secret 💌</button>
+
+</div>
+
+<div class="card" id="contentPage" style="display:none;">
+
+<h2 id="title"></h2>
+
+<p id="text"></p>
+
+<div>
+<button class="prevBtn" onclick="prevPage()">⬅ Previous</button>
+<button class="nextBtn" onclick="nextPage()">Next ➡</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentPage = 0;
+
+const colors = [
+"linear-gradient(135deg,#000000,#3a0ca3)",
+"linear-gradient(135deg,#ffafcc,#90e0ef)",
+"linear-gradient(135deg,#14213d,#000000)",
+"linear-gradient(135deg,#2d6a4f,#ffffff)",
+"linear-gradient(135deg,#9d4edd,#111111)",
+"linear-gradient(135deg,#90e0ef,#03045e)",
+"linear-gradient(135deg,#ffcad4,#bde0fe)",
+"linear-gradient(135deg,#cdb4db,#ffc8dd)",
+"linear-gradient(135deg,#000000,#6a040f)",
+"linear-gradient(135deg,#2b2d42,#8d99ae)"
+];
+
+const pages = [
+
+{
+title:"💌 Sayari - 1 🍃",
+text:`Kabhi tum nadan kabhi tum achhi lgti hoo...🙃
+Kabhi tum masoom kabhi...🫠tum bachi lgti hoo..😚
+Har cheez apne wakt par achhi lgti hain..
+par bas ek tum ho..
+joo har wakt achhi lgtii hoo..🫶💌`
+},
+
+{
+title:"🙃 This is my last message/ Decision...",
+text:`Hii main aap ki PM.. 💙
+Banii sunoo naa jii...
+I don't care ki tum kisse baat krte ho or kiu krte hoo..
+Lekin...
+"Yunh to Tujhpar koi Ikhtiyar Nhi mera..🙂‍↕️
+Magar Bhagwan ki Kasam...
+zahar lgte hain tere aas pass Bhatakne walee...👀"
+But ab mujhe lgta hai ki aap koo usse baat Krna start kr dena chahiye...
+because tumhin abhi bhi usse yaad krte ho or rote bhii ho....🥲
+Ham tumahare PM hai isliye ye mera farj hai ki ham tumhen hamesha khush rkhe naa ki rulane..🫶
+OR vese bhi ham to bs Mittar hai...
+isliye jade fark bhi nhi padta hai kii mere se baat hogi ya Nhii.🍃Lekin voo Future hai yrr.. or future se baat khatam Krna itna aasaan nhi hota hai.. ye to sb jante hii hain..............................................Bani yrr sachiiii... Kuchh bhi kahao.. Maine socha tha kii jb tk  20 years ke nhi hote tb tk tumhin bs mere se hii baat kroo gee.. But ye Syd jade soch liya tha maine... SYD koi kami ya galti ho gii merii.. hii jooo Usnee pura kr diya... Maaf kroo jii agr koi galti huai hogii too.... Vese is maafi se kya hi hoga.. jo hona tha vo to hogya.. hai.....😶🙂‍↕️`
+},
+
+{
+title:"💌 Sayari - 2 ✍️",
+text:`Kabhi kabhi lagta hai, 
+agar feelings ko shabdon mein likh paati…✍️
+to har line mein bas tum hi hote🫵
+Tum sirf pasand nahi the,
+tum meri aadat jaise ho gaye the…👀
+aur aadatein itni aasani se badli nahi jaati.🙂‍↕️
+
+Note- Achha hua PM tumhin mujhe chhod diye..👀 
+kyunki Mujhe ghamad tha ki tum mere Param Mitra hoo..😶`
+},
+
+{
+title:"        ▸ This is my secret which you do not know till date and if I had not told you then you would never have known— 🙃🫠",
+text:`Hii.. banii.. sunoo naa jii mujhe eek baat batan hai... I know kii ye baat sunnnee ke baad syddd aap koo shock lge or.. Syd yesa bhi ho sakta hai aap ko mere se dosti khatam krne ki bhi jarurat mahasoos hone lage.. lekin mujhe lgta hai bata dena chahiye...Bani.. yrr jante hoo.. tumhin koo ham Syd pasand krte hain... Mera MTLb ham Dosti me mohabbat krte hain... iska ye MTLb nhi ki tumhin ab kuchh ulta samjhanaa...😅vesa irada nhi hai yrr meraa...👻I know ki ham ladki hai.. lekin too bhi ham krte hain...... Maine us din bola tha nn ki mujhe girls pr crush hai.. to us din ham aap ki hi baat kr rhe the yrr......  
+
+Or aap koo malum hai..  Syd jb see aap addmission karvaye hoo tb se ache lgte hoo.... i mean rd schl me addmission yrr.... Yesa kah sakte hain kii jb ham Syd 3rd,4th me the tb lekin us time mujhe aap heroin lgte the.... bss... 👀But.... Aaj tk bata nhi sakee.. or mujhe to lga bhi nhi tha kii aap kabhi mere ko dost banao ge bhi.. i mean ham aapne aap ko aapke layak hi nhi smjhte the yrr.. aapko malum hai jb aapne mere se dost bane ke liye puchha tha us din bhai.. kya khushi huii thii.. MTLb voo din ham bhul hi nhi pate hain yrr.. ham ghr pr aa kr sb ko bataye the yrr.. kii meri ek dost banii.. hai.. vo bhi ek dam heroine jaisi hai.. i mean pgl the yrr.. ham us din... Or tumhin ko pata hai.. mere classmates ke Bestfriend the bs mere ko chhod kr to ek din maine ek khusi thi usse puchha tha ki kya meri koi bestfriend nhi banegii.. to.. boli thi ki Nhii.. to pucha kiu to bolti hai... Kii tum us layak nhi hoo.. maine puchha kis layak to bol rhi thi ki.. Tum thoda ajib hooo... MTLb tum ladko ke jaisi ho.. tum baat nhi samjhti kisi kaa.. or tum kisi se baat bhi nhi ache se kr pati hoo..or jade hastii ho bs.. kisi bhi baat prr... To maine sart lgya tha ki ham best friend bana kr dikhayenge.. and then 2nd,3rd days baad Syd aap mere dost bane the yrr.. to maine usse bola bhi tha kii
+Dekh loo yrr.. maine tumhari bf se bhi acha bf bana liya......💌`
+},
+
+{
+title:"🤌 Sayari - 3 💌",
+text:`Kya ajooba ho tum🤌....
+Ye tumhe koi nahi batayega...
+Koi dekh le tumhen to sidha ishq me pad jayega🫶
+Sab chand ko sunder batate hain....💌
+Chand Ka Kaya mukabala tumse...
+Chand tumhari jaisi aankhein Kahan se layega...👀`
+},
+
+{
+title:"        ▸ You know what I am, how lucky or unlucky I am for everyone..👀",
+text:`Aap koo malum haii.. hamm aapne ghr vaaloo ke liye bhi Syd unlucky hain.. ghr walo se MTLb parents ko chhod kr yrr... Kiu kii.. 1 saal phle meri bua.. aai thi to koi baat chal rha tha to.. mere dada ka baat aaya unke death ka.. to vo bol rhi thi ki jb suhani pet me thi tabhi hua tha jb ihe hoke vala rhe tabe 3 months phle hi maar gainaa.. unke kahne ka MTLb bhi vahi tha ki mere hone ke vajah se hii daada jii kaa death' hua hai........ Isse to yahi sabit hota hai ki ham Sachii.. dusaro ke liye khatra hain... Ek taraf se ashubh.. kah sakte hain................ Or isi karan see mujhe yesa bhi lgne lgaa hai ki Syd.. ham hii apke dost bane the isliye aapke bhi dad kaa death' hua hoga.. kiu ki usse phle to sb thik hi tha.... Mere hi dost banane ke kuchh month baad death' hua tha....... I know ki maafi mangne see vo log vapas nhi aa sakte hai... Lekin itna to ham kr hi sakte hai... Aapko aapni life kisi ke according nhi jina chahiye... MTLb bani.. tumhi ko joo sahi Lage vahii kroo yrr.. thik haii... Or jade pareshan naa raha kroo jii..tumhin yese insaan hoo.. joo.. kisi ke life koo ek dum.. gjb bana deta hai....
+Or banii yrr jante hoo.. bua or us classmate ki baat sun kr Syd mujhe ajib lga tha.. lekin maine fir socha ham isko galt sabit kr ke dikhayenge ki ham dusro ke liye ashubh nhi hai or ham dost bhi bana sakte hai .. lekin mujhe lgta hai kii Sachii ham ashubh hain yrr or naahi ham kisi ko dost banane ke kabil hai.. kiu kii maine ananya ko bhi dost banya tha to usse bhi bahut dukh pahuchayaa hai.... Yahn tk kii aap ko bhi yrr..ham kisi lyk nhi haii.. MTLb vo adii vali  baat jaanne ke baad mujhe tumara support Krna chahiye lekin maine yesa nhi kiya balki uske baat krne tk mana kr diya or... Aap ko rone pr majboor Kiya... Bhai isse dost thodi kahte hainn yrr... Sachii yrr voo lg sahi hii kah rhe the ham kisi layak nhi hai..
+Maine to socha tha ki ham ashubh hain to kya hua... Ham dusro ko khush to kr sakte hain .. lekin Syd yesa nhi hai.. kiu kii ham bs Syd sb ko rulate hi rahte hain... Mujhe to aapne hii upr se vishwas khatam hogya hai ab..........................`
+},
+
+{
+title:"🍃 Sayari - 4 🙌",
+text:`Na mile agr kisi ka sath🤝..
+to hamko yaad kr lena🙂‍↕️
+Jb tanhai sataye..
+to ham se baat kr lena..🍃
+Khusiya baatne ke liye hazar dost honge..🙌
+magr jb gam baatne ho n ..
+to hamen yaad kr lena...💙`
+},
+
+{
+title:"🥲 How introvert I am...",
+text:`Or tumhin similarity ki baat kr rhe the nn yrr.. mere se bhi sb match krta hai.. aapka... I mean yahn tk ki through bhii yrr.... dreams too already hai hii.. or childhood memories and throughs yrr.... But.. aap batate hoo kuch apne baare me too agr match krta hai to kabhi kabhi bata dete hain ki same or kabhi kabhi lgta hai ki agr maine yesa bola to aap ko lagega kii.. ham aapke jaisa banne ki koshish kr rhe hain isliye nhi batate hain......................
+
+Or tumhen kyaa lgta hai.. hamm bahut strong hainn... ?? Banii aapko nhi malum hai.. hamm kuchh strong nhi hai yrr.. ham aapse bhi weak hain lekin.. dikkat ye hain ki ham aapne family ki badi beti hain... Or mere papa jade rich bhi nhi hain.. isliye strong bhi dikhna padta hai or... Bado ke tarh sochna pdta hai.. kiu already mere papa.. itna tension me rahte hain.. or ye relation vale or pareshan kr dete hain sb.. isliye mujhe pta hai kii... Situation kaisi kaisi aatai hain or kb......
+
+Or bani tumhinnko kya lgta hai... Ham daat nhi sunte hain..? Babu yrr.... Ham bhi daat sunte hain jii.... Abhi yesa kha skte hain kaam sun rhe hain lekin meri daadi sunti thi jii... Or meri mummy bhi... Lekin iska ye solution thodi hain ki ham mar hii jaayen yrr... Lekin yesa nhi hai ki mujhe un sb ka khyal nhi aata hai... Bhaii ham jb 6,7 me. Syd the tb yesa sochte the.. lekin fir... Jb aap see dosti hua uske baad jb aap ki baat sune lge to yesa sochne lge kii agr ham bhi.. aap kaa sath chhod denge too... Fir aap ko kon smjhayega.. yaa fir.. alone feel hone se dur rakhge gaa yaa..  rone nhi degaa... MTLb Sachii bata rhe hain yrr aapse dosti hone ke baad see 1 may tk Syd han marne kr baare me nhi soche the yrr.... MTLb tumhin Sachii yrr... Gjb ke dost hoo... You are really my 7 minute...
+
+Or jahan tk jhoot bolne ki baat h.. yrr ham bhi jhoot bolte hain..  teachers, other person.... lekin aaj tk  aapse nhi bolaa haii.. bs us time bolte the jb aap puchhte the ki Sachii padh nhi nn rhi hoo... MTLb us time ham padhte the..
+
+Rone ki jahan tk baat hainn banii..... Yrr.. sachiii mujhe bhii bahut rona aata hai.. lekin ham ro jii nhi pate hain kissi ke samne mujhe lgta hai ki aage vala kya sochega.... Or yesa bhi lgta hai.. agr kisi ko pata chla gya kii ham rote hain to dikkat ho jayega.. bs isliye nhi rote hain sydd.... Or yesa bhii kah skte hoo kii mujhe trust nhi hai kisi pr.. mujhe lga tha kii ab ham kisis ke saamne ro skte hainn.. i mean aapke samne bhi.. lekin sydd ab.... Ye bhii ab khatam hogya yrr..........
+
+Banii yrr.. tumhin jante hoo hamm aaj tk jade logoo hug bhii nhi kiye hain jii..  bs i think 1 ko Annaya vo bhi jabrjasti.....`
+},
+
+{
+title:"💓 Sayari - 5 🍃",
+text:`Mana ki hun adab de bat nhi karte...🙌
+Par Ye mano mtlb de bat nahi karte...🫠
+Ye naram lahja pyari baten Tere liye hain...🫶
+ham is lehje me sabse bat nahi Krte....🍃💓`
+},
+
+{
+title:"🙌 How much you important in my life...",
+text:`Or tumhin puchhe the nn kii koi sii galati hai jisse ham kabhi maaf nhi kr skte hain..  voo sydd yee hai kii.... Ussee baat band ho jaane ke vajah se.. tumhnee yahn tk kah diya kii ab mere life me koi bhi priority nhi hai....... That's means Ham starting see hii tumhare bs baat sunne vale orr sydd timepass ke liye hii thee.....,....... I know ki tumne mujhe aapna Lifeline bola hai apne dairy mee magr tumne ye priority valii bhi too baat bol dii isse koi MTLb nhi kii tum dairy me kya likhe hoo.. lekin Ham tumhinn koo batana chahte hain kii you are my 7 min💙and first and last priority in friendship...🫂 I think ye baat maine phle bhi aapko batay hai..🙃
+
+OR banii ham bata dena chate hain kii maine starting me ek baar ananya ke no pr ye 7 min likh kr save Kiya tha lekin mujhe us time iska MTLb nhi malum tha isliye....`
+},
+
+{
+title:"💌 Sayari - 6 🙂‍↕️",
+text:`Kisi ko dil ka divana pasaand hai...🙃
+to kisi ko dil ka nazrana pasand hai🫠..
+Auron ki pasand ka to pata nhi...🙂‍↕️
+pr mujhe to aapka muskurana pasnd hai..🫶💌`
+},
+
+{
+title:"🌸 My Wishes 🍃",
+text:`Tumhin hamesha Khush rhoo jii...💙
+Regret sb jade mt rkha kroo yrr..🙂‍↕️
+Padhai kroo yrr.. ache see..🙌
+
+Note-Don't get attach more in friendships..🙂‍↕️ because changed behaviour of your bestfriend can👀"Destroy you emotionally and mentally...😓🥺".`
+},
+
+{
+title:"🫠 Sayari - 7 👀",
+text:`ki raah dekhenge teri
+Chahe zamaane lag jaaye...🫠
+ya aap aajaye
+yaa ham hi thitkane lag jaye...👀`
+},
+
+{
+title:"👀 Sayari - 8 🫶",
+text:`Main sochti hun ki
+main tumhare kabil nhi...👀
+Main ek aam si ladki hun..
+or tumhin mujhe sahjadi lgte hoo🫶
+aapki narazgi bhi..
+hame ab payari lgti hai.. 😚🤌`
+},
+
+{
+title:"💙 Sayari - 9 🤌",
+text:`Tum naav ho jiska sahara mujhe chahiye...🤌
+Ye zindagi ekdariya hai🙌
+tere sath hi paar majhe chahiye...
+Aur is deniyan me dard bahut hai..👀
+is bhatke badal Ko bas tera hi asmoan chahiye.💙`
+},
+
+{
+title:"👻 Sayari - 10 💌",
+text:`majhe ab nahi chahiye mera pasandida insaan...👻
+mujhe ab aesa chahiye jo mujhe🙂‍↕️
+gale laga kar kahe...
+"tumme kaise saha tha ye sab..."🥲`
+},
+
+{
+title:"💌 Thank You Card 💙🫀",
+text:`Thank you for —
+
+For understanding me...
+For staying...
+For listening to my silence...
+And for becoming
+such an important part of my life.🫶
+
+You will always stay special ..💌
+
+Param mitra..💙🫀`
+}
+
+];
+
+function checkPassword(){
+
+let pass = document.getElementById("password").value;
+
+if(pass === "PM"){
+
+document.getElementById("loginPage").style.display = "none";
+document.getElementById("contentPage").style.display = "block";
+
+showPage();
+
+}else{
+
+alert("Wrong Password ❌");
+
+}
+
+}
+
+function showPage(){
+
+document.body.style.background = colors[currentPage % colors.length];
+
+document.getElementById("title").innerText = pages[currentPage].title;
+
+document.getElementById("text").innerText = pages[currentPage].text;
+
+}
+
+function nextPage(){
+
+if(currentPage < pages.length - 1){
+
+currentPage++;
+showPage();
+
+}else{
+
+alert("End of Secret Book 💌");
+
+}
+
+}
+
+function prevPage(){
+
+if(currentPage > 0){
+
+currentPage--;
+showPage();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
